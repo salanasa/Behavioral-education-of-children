@@ -23,7 +23,7 @@ FONT = "Simplified Arabic"
 
 TARGETS = {
     "book": {
-        "title": "ابني كما أحبّ أن يكون",
+        "title": "التربية السلوكية للأبناء",
         "files": sorted((ROOT / "manuscript").glob("*.md")),
         "out": "الكتاب-مسودة.docx",
     },
@@ -31,9 +31,12 @@ TARGETS = {
         "title": "ملف التخطيط لمشروع الكتاب",
         "files": [
             ROOT / "docs/plan.md",
+            ROOT / "docs/gap-analysis.md",
             ROOT / "docs/detailed-toc.md",
             ROOT / "docs/style-guide.md",
             ROOT / "docs/section-template.md",
+            ROOT / "docs/verification-protocol.md",
+            ROOT / "docs/real-examples-policy.md",
             ROOT / "sources/islamic.md",
             ROOT / "sources/scientific.md",
             ROOT / "sources/databases.md",
