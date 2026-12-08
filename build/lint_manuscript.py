@@ -10,6 +10,8 @@ BAD = [
     r"تُطابَق", r"لم تُطابَق", r"رُفض", r"حالة التحقق", r"سجل التحقيق", r"ملاحظة تحريرية",
     r"legal-framework", r"sources/", r"research/", r"verification-log", r"قبل الطباعة",
     r"نقلاً عن بحث", r"cdc\.gov", r"\bTODO\b",
+    r"لم يتسن", r"يراجع الأصل", r"ينبغي التحقق", r"رفض الوصول", r"تعذر الوصول", r"تقرير الوكيل",
+    r"\.md\b", r"INTERNAL_", r"الوكيل",
 ]
 bad = re.compile("|".join(BAD))
 errors = 0

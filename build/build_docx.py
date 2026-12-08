@@ -204,6 +204,10 @@ def style_table(table):
                     r.font.size = Pt(12)
                     if ri == 0:
                         r.font.bold = True
+        # never split a row across two pages
+        trpr0 = row._tr.get_or_add_trPr()
+        if trpr0.find(qn("w:cantSplit")) is None:
+            trpr0.append(OxmlElement("w:cantSplit"))
         # repeat header row across pages
         if ri == 0:
             trpr = row._tr.get_or_add_trPr()
