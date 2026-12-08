@@ -69,9 +69,43 @@ def set_rtl(p_or_run_pr, tag):
     return el
 
 
-def make_rtl(path):
-    doc = Document(str(path))
-    # Default font for Latin and complex scripts (Arabic).
+import re
+import zipfile
+import shutil
+from lxml import etree
+
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+ARABIC = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]")
+LATIN = re.compile(r"[A-Za-z]")
+
+
+def first_strong(text):
+    """'ar' or 'en' by the first strong letter, else None."""
+    for ch in text:
+        if ARABIC.match(ch):
+            return "ar"
+        if LATIN.match(ch):
+            return "en"
+    return None
+
+
+def paragraph_direction(p):
+    text = "".join(r.text for r in p.runs)
+    return first_strong(text) or "ar"
+
+
+def set_run_rtl(run):
+    """Mark the run RTL only if it holds Arabic; Latin runs stay LTR."""
+    rpr = run._r.get_or_add_rPr()
+    el = rpr.find(qn("w:rtl"))
+    if ARABIC.search(run.text):
+        if el is None:
+            rpr.append(OxmlElement("w:rtl"))
+    elif el is not None:
+        rpr.remove(el)
+
+
+def style_fonts(doc):
     for style in doc.styles:
         if style.type != 1:  # paragraph styles only
             continue
@@ -87,34 +121,160 @@ def make_rtl(path):
             style.font.size = Pt(14)
             sz = set_rtl(rpr, "w:szCs")
             sz.set(qn("w:val"), "28")
+        if style.name == "Footnote Text":
+            style.font.size = Pt(9)
+            sz = set_rtl(rpr, "w:szCs")
+            sz.set(qn("w:val"), "18")
+            pf = style.paragraph_format
+            pf.space_before = Pt(0)
+            pf.space_after = Pt(1)
+            pf.line_spacing = 1.0
+    # footnote reference mark: small superscript
+    for style in doc.styles:
+        if style.name == "Footnote Reference":
+            style.font.size = Pt(9)
 
-    def fix_paragraph(p):
-        ppr = p._p.get_or_add_pPr()
+
+def fix_paragraph(p, align="both"):
+    ppr = p._p.get_or_add_pPr()
+    jc = ppr.find(qn("w:jc"))
+    if jc is None:
+        jc = OxmlElement("w:jc")
+        ppr.append(jc)
+    if paragraph_direction(p) == "en":
+        bidi = ppr.find(qn("w:bidi"))
+        if bidi is not None:
+            ppr.remove(bidi)
+        jc.set(qn("w:val"), "left")
+    else:
         set_rtl(ppr, "w:bidi")
-        jc = ppr.find(qn("w:jc"))
-        if jc is None:
-            jc = OxmlElement("w:jc")
-            ppr.append(jc)
-        jc.set(qn("w:val"), "both")
-        for r in p.runs:
-            set_rtl(r._r.get_or_add_rPr(), "w:rtl")
+        jc.set(qn("w:val"), align)
+    for r in p.runs:
+        set_run_rtl(r)
 
+
+def style_table(table):
+    tblpr = table._tbl.tblPr
+    set_rtl(tblpr, "w:bidiVisual")
+    # full-width table
+    w = tblpr.find(qn("w:tblW"))
+    if w is None:
+        w = OxmlElement("w:tblW")
+        tblpr.append(w)
+    w.set(qn("w:type"), "pct")
+    w.set(qn("w:w"), "5000")
+    # borders on every edge and between rows/columns
+    old = tblpr.find(qn("w:tblBorders"))
+    if old is not None:
+        tblpr.remove(old)
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:val"), "single")
+        el.set(qn("w:sz"), "6")
+        el.set(qn("w:space"), "0")
+        el.set(qn("w:color"), "808080")
+        borders.append(el)
+    tblpr.append(borders)
+    # cell margins
+    old = tblpr.find(qn("w:tblCellMar"))
+    if old is not None:
+        tblpr.remove(old)
+    mar = OxmlElement("w:tblCellMar")
+    for edge, val in (("top", "60"), ("left", "100"), ("bottom", "60"), ("right", "100")):
+        el = OxmlElement("w:" + edge)
+        el.set(qn("w:w"), val)
+        el.set(qn("w:type"), "dxa")
+        mar.append(el)
+    tblpr.append(mar)
+    for ri, row in enumerate(table.rows):
+        for cell in row.cells:
+            tcpr = cell._tc.get_or_add_tcPr()
+            if ri == 0:
+                shd = tcpr.find(qn("w:shd"))
+                if shd is None:
+                    shd = OxmlElement("w:shd")
+                    tcpr.append(shd)
+                shd.set(qn("w:val"), "clear")
+                shd.set(qn("w:color"), "auto")
+                shd.set(qn("w:fill"), "E7E6E6")
+            for p in cell.paragraphs:
+                fix_paragraph(p, align="left")
+                for r in p.runs:
+                    r.font.size = Pt(12)
+                    if ri == 0:
+                        r.font.bold = True
+        # repeat header row across pages
+        if ri == 0:
+            trpr = row._tr.get_or_add_trPr()
+            th = OxmlElement("w:tblHeader")
+            trpr.append(th)
+
+
+def fix_footnotes(path):
+    """Direction and size inside word/footnotes.xml (python-docx cannot reach it)."""
+    tmp = str(path) + ".tmp"
+    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/footnotes.xml":
+                root = etree.fromstring(data)
+                ns = {"w": W_NS}
+                q = lambda t: "{%s}%s" % (W_NS, t)
+                for p in root.iterfind(".//w:p", ns):
+                    runs = p.findall(".//w:r", ns)
+                    text = "".join(t.text or "" for t in p.iterfind(".//w:t", ns))
+                    direction = first_strong(text) or "ar"
+                    ppr = p.find("w:pPr", ns)
+                    if ppr is None:
+                        ppr = etree.SubElement(p, q("pPr"))
+                        p.remove(ppr)
+                        p.insert(0, ppr)
+                    for tag in ("bidi", "jc"):
+                        el = ppr.find("w:" + tag, ns)
+                        if el is not None:
+                            ppr.remove(el)
+                    if direction == "ar":
+                        etree.SubElement(ppr, q("bidi"))
+                        jc = etree.SubElement(ppr, q("jc"))
+                        jc.set(q("val"), "both")
+                    else:
+                        jc = etree.SubElement(ppr, q("jc"))
+                        jc.set(q("val"), "left")
+                    for r in runs:
+                        t = "".join(x.text or "" for x in r.iterfind("w:t", ns))
+                        rpr = r.find("w:rPr", ns)
+                        if rpr is None:
+                            rpr = etree.Element(q("rPr"))
+                            r.insert(0, rpr)
+                        rtl = rpr.find("w:rtl", ns)
+                        if ARABIC.search(t):
+                            if rtl is None:
+                                etree.SubElement(rpr, q("rtl"))
+                        elif rtl is not None:
+                            rpr.remove(rtl)
+                data = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+            zout.writestr(item, data)
+    shutil.move(tmp, path)
+
+
+def make_rtl(path):
+    doc = Document(str(path))
+    style_fonts(doc)
     for p in doc.paragraphs:
         fix_paragraph(p)
     for table in doc.tables:
-        tblpr = table._tbl.tblPr
-        set_rtl(tblpr, "w:bidiVisual")
-        for row in table.rows:
-            for cell in row.cells:
-                for p in cell.paragraphs:
-                    fix_paragraph(p)
+        style_table(table)
     for section in doc.sections:
         set_rtl(section._sectPr, "w:bidi")
     doc.save(str(path))
+    fix_footnotes(path)
 
 
 def build(name):
     spec = TARGETS[name]
+    if name == "book":
+        subprocess.run([sys.executable, str(ROOT / "build" / "lint_manuscript.py")], check=True)
     OUT.mkdir(exist_ok=True)
     dest = OUT / spec["out"]
     run_pandoc(spec["files"], spec["title"], dest)
