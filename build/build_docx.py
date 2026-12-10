@@ -19,7 +19,7 @@ from docx.shared import Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
-FONT = "Simplified Arabic"
+FONT = "Arial"
 
 TARGETS = {
     "book": {
@@ -47,15 +47,14 @@ TARGETS = {
 }
 
 
-def run_pandoc(files, title, dest):
+def run_pandoc(files, title, dest, book=False):
     cmd = [
         "pandoc", *map(str, files),
         "--from", "markdown+pipe_tables+footnotes",
         "--to", "docx",
-        "--metadata", f"title={title}",
         "--metadata", "lang=ar-IQ",
         "--metadata", "dir=rtl",
-        "--toc", "--toc-depth=2",
+        *(["--metadata", f"title={title}", "--toc", "--toc-depth=2"] if not book else []),
         "-o", str(dest),
     ]
     subprocess.run(cmd, check=True)
@@ -105,34 +104,84 @@ def set_run_rtl(run):
         rpr.remove(el)
 
 
+HEADING_SIZES = {"Heading 1": 22, "Heading 2": 18, "Heading 3": 16, "Heading 4": 14,
+                 "Heading 5": 14, "Title": 34, "Subtitle": 20, "Author": 18,
+                 "TOC Heading": 22, "Dedication": 18}
+CENTERED = {"Title", "Subtitle", "Author", "Dedication", "Title Page Data", "TOC Heading"}
+BLACK_STYLES = {"Heading 1", "Heading 2", "Heading 3", "Heading 4", "Heading 5", "Heading 6",
+                "Title", "Subtitle", "Author", "TOC Heading", "Dedication"}
+
+
+def _set_fonts(rpr):
+    fonts = rpr.find(qn("w:rFonts"))
+    if fonts is None:
+        fonts = OxmlElement("w:rFonts")
+        rpr.insert(0, fonts)
+    for attr in list(fonts.attrib):
+        if "Theme" in attr or attr.endswith("}hint"):
+            del fonts.attrib[attr]
+    for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+        fonts.set(qn(attr), FONT)
+
+
+def _set_black(style):
+    rpr = style.element.get_or_add_rPr()
+    for el in rpr.findall(qn("w:color")):
+        rpr.remove(el)
+    c = OxmlElement("w:color")
+    c.set(qn("w:val"), "000000")
+    rpr.append(c)
+
+
 def style_fonts(doc):
+    # document defaults (they carry the theme fonts in pandoc's reference document)
+    dd = doc.styles.element.find(qn("w:docDefaults"))
+    if dd is not None:
+        rpr = dd.find(".//" + qn("w:rPr"))
+        if rpr is not None:
+            _set_fonts(rpr)
     for style in doc.styles:
-        if style.type != 1:  # paragraph styles only
+        if style.type not in (1, 2):  # paragraph and character styles
             continue
         style.font.name = FONT
-        rpr = style.element.get_or_add_rPr()
-        fonts = rpr.find(qn("w:rFonts"))
-        if fonts is None:
-            fonts = OxmlElement("w:rFonts")
-            rpr.append(fonts)
-        for attr in ("w:ascii", "w:hAnsi", "w:cs"):
-            fonts.set(qn(attr), FONT)
-        if style.name in ("Normal", "Body Text", "First Paragraph", "Compact"):
+        _set_fonts(style.element.get_or_add_rPr())
+        name = style.name
+        if style.type == 1 and name in ("Normal", "Body Text", "First Paragraph", "Compact"):
             style.font.size = Pt(14)
-            sz = set_rtl(rpr, "w:szCs")
+            sz = set_rtl(style.element.get_or_add_rPr(), "w:szCs")
             sz.set(qn("w:val"), "28")
-        if style.name == "Footnote Text":
+        if name in BLACK_STYLES:
+            _set_black(style)
+            style.font.bold = True
+            style.font.italic = False
+            if name in HEADING_SIZES:
+                pt = HEADING_SIZES[name]
+                style.font.size = Pt(pt)
+                sz = set_rtl(style.element.get_or_add_rPr(), "w:szCs")
+                sz.set(qn("w:val"), str(pt * 2))
+            if name.startswith("Heading"):
+                pf = style.paragraph_format
+                pf.space_before = Pt(24 if name == "Heading 1" else 16)
+                pf.space_after = Pt(10)
+                pf.keep_with_next = True
+                if name == "Heading 1":
+                    pf.page_break_before = True
+        if name == "Footnote Text":
             style.font.size = Pt(9)
-            sz = set_rtl(rpr, "w:szCs")
+            sz = set_rtl(style.element.get_or_add_rPr(), "w:szCs")
             sz.set(qn("w:val"), "18")
             pf = style.paragraph_format
             pf.space_before = Pt(0)
             pf.space_after = Pt(1)
             pf.line_spacing = 1.0
-    # footnote reference mark: small superscript
-    for style in doc.styles:
-        if style.name == "Footnote Reference":
+        if name == "Footnote Reference":
             style.font.size = Pt(9)
+        if name in ("Hyperlink",):
+            _set_black(style)
+        if name in CENTERED and style.type == 1:
+            from docx.enum.text import WD_ALIGN_PARAGRAPH
+            style.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            style.paragraph_format.space_after = Pt(14)
 
 
 def fix_paragraph(p, align="both"):
@@ -141,7 +190,10 @@ def fix_paragraph(p, align="both"):
     if jc is None:
         jc = OxmlElement("w:jc")
         ppr.append(jc)
-    if paragraph_direction(p) == "en":
+    if p.style is not None and p.style.name in CENTERED:
+        set_rtl(ppr, "w:bidi")
+        jc.set(qn("w:val"), "center")
+    elif paragraph_direction(p) == "en":
         bidi = ppr.find(qn("w:bidi"))
         if bidi is not None:
             ppr.remove(bidi)
@@ -281,7 +333,7 @@ def build(name):
         subprocess.run([sys.executable, str(ROOT / "build" / "lint_manuscript.py")], check=True)
     OUT.mkdir(exist_ok=True)
     dest = OUT / spec["out"]
-    run_pandoc(spec["files"], spec["title"], dest)
+    run_pandoc(spec["files"], spec["title"], dest, book=(name == "book"))
     make_rtl(dest)
     print(f"built {dest.relative_to(ROOT)}")
 
