@@ -122,9 +122,9 @@
 
 - Al-Baldawi, S. A. A., Akram, N. N., & Abdulmajeed, Z. A. (2026). Risk factors for attention-deficit/hyperactivity disorder among Iraqi children. *Al-Rafidain Journal of Medical Sciences*, 11(1), 49–55. https://doi.org/10.54133/ajms.v11i1.2978
 
-- Al-Hemiary, N. J., et al. (2016). Effect of PTSD on school achievement among secondary school students in Baghdad. *Journal of the Faculty of Medicine Baghdad*, 58(2), 146–148. https://doi.org/10.32007/jfacmedbagdad.582228
-
 - Al-Hemiary, N. J., Hashim, M. T., Al-Shawi, A. F., & Al-Diwan, J. K. (2016). Effect of post-traumatic stress disorder on school achievement among secondary school students in Baghdad, Iraq. *Journal of the Faculty of Medicine Baghdad*, 58(2), 146–148. https://doi.org/10.32007/jfacmedbagdad.582228
+
+- Al-Hemiary, N. J., Hashim, M. T., Al-Shawi, A. F., & Al-Diwan, J. K. (2016). Effect of PTSD on school achievement among secondary school students in Baghdad. *Journal of the Faculty of Medicine Baghdad*, 58(2), 146–148. https://doi.org/10.32007/jfacmedbagdad.582228
 
 - Ali, T., & Hameed, R. Y. (2020). Assessment of school phobia among elementary students in Nineveh Governorate. *Mosul Journal of Nursing*, 8(2), 165–176. https://doi.org/10.33899/mjn.2020.166982
 
@@ -176,6 +176,10 @@
 
 - Costello, E. J., Mustillo, S., Erkanli, A., Keeler, G., & Angold, A. (2003). Prevalence and development of psychiatric disorders in childhood and adolescence. *Archives of General Psychiatry*, 60(8), 837–844. https://doi.org/10.1001/archpsyc.60.8.837
 
+- COUNCIL ON COMMUNICATIONS AND MEDIA, Hill, D., Ameenuddin, N., Chassiakos, Y. R., Cross, C., Radesky, J., Hutchinson, J., Levine, A., Boyd, R., Mendelson, R., Moreno, M., Swanson, W. S., & MBE (2016). Media use in school-aged children and adolescents. *Pediatrics*, 138(5), e20162592. https://doi.org/10.1542/peds.2016-2592
+
+- COUNCIL ON COMMUNICATIONS AND MEDIA, Hill, D., Ameenuddin, N., Reid Chassiakos, Y., Cross, C., Hutchinson, J., Levine, A., Boyd, R., Mendelson, R., Moreno, M., & Swanson, W. S. (2016). Media and young minds. *Pediatrics*, 138(5), e20162591. https://doi.org/10.1542/peds.2016-2591
+
 - Deci, E. L., Koestner, R., & Ryan, R. M. (1999). A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation. *Psychological Bulletin*, 125(6), 627–668. https://doi.org/10.1037/0033-2909.125.6.627
 
 - Ding, X. P., Wellman, H. M., Wang, Y., Fu, G., & Lee, K. (2015). Theory-of-mind training causes honest young children to lie. *Psychological Science*, 26(11), 1812–1821. https://doi.org/10.1177/0956797615604628
@@ -200,7 +204,7 @@
 
 - Evans, A. D., & Lee, K. (2011). Verbal deception from late childhood to middle adolescence and its relation to executive functioning skills. *Developmental Psychology*, 47(4), 1108–1116. https://doi.org/10.1037/a0023425
 
-- Fox, N. A., et al. (2023). Annual research review: Developmental pathways linking early behavioral inhibition to later anxiety. *Journal of Child Psychology and Psychiatry*, 64(4), 537–561. https://doi.org/10.1111/jcpp.13702
+- Fox, N. A., Zeytinoglu, S., Valadez, E. A., Buzzell, G. A., Morales, S., & Henderson, H. A. (2023). Annual research review: Developmental pathways linking early behavioral inhibition to later anxiety. *Journal of Child Psychology and Psychiatry*, 64(4), 537–561. https://doi.org/10.1111/jcpp.13702
 
 - Galanaki, E., & Malafantis, K. D. (2022). Albert Bandura's experiments on aggression modeling in children: A psychoanalytic critique. *Frontiers in Psychology*, 13, 988877. https://doi.org/10.3389/fpsyg.2022.988877
 
@@ -230,9 +234,7 @@
 
 - Henderlong, J., & Lepper, M. R. (2002). The effects of praise on children's intrinsic motivation: A review and synthesis. *Psychological Bulletin*, 128(5), 774–795. https://doi.org/10.1037/0033-2909.128.5.774
 
-- Hill, D., et al.; Council on Communications and Media. (2016). Media use in school-aged children and adolescents. *Pediatrics*, 138(5), e20162592. https://doi.org/10.1542/peds.2016-2592
-
-- Hirshfeld-Becker, D. R., et al. (2010). Cognitive behavioral therapy for 4- to 7-year-old children with anxiety disorders: A randomized clinical trial. *Journal of Consulting and Clinical Psychology*, 78(4), 498–510. https://doi.org/10.1037/a0019055
+- Hirshfeld-Becker, D. R., Masek, B., Henin, A., Blakely, L. R., Pollock-Wurman, R. A., McQuade, J., DePetrillo, L., Briesch, J., Ollendick, T. H., Rosenbaum, J. F., & Biederman, J. (2010). Cognitive behavioral therapy for 4- to 7-year-old children with anxiety disorders: A randomized clinical trial. *Journal of Consulting and Clinical Psychology*, 78(4), 498–510. https://doi.org/10.1037/a0019055
 
 - James, A. C., Reardon, T., Soler, A., James, G., & Creswell, C. (2020). Cognitive behavioural therapy for anxiety disorders in children and adolescents. *Cochrane Database of Systematic Reviews*, 2020(11), CD013162. https://doi.org/10.1002/14651858.CD013162.pub2
 
@@ -298,11 +300,11 @@
 
 - McLeod, B. D., Wood, J. J., & Weisz, J. R. (2007). Examining the association between parenting and childhood anxiety: A meta-analysis. *Clinical Psychology Review*, 27(2), 155–172. https://doi.org/10.1016/j.cpr.2006.09.002
 
-- Merikangas, K. R., et al. (2010). Lifetime prevalence of mental disorders in U.S. adolescents: Results from the National Comorbidity Survey Replication–Adolescent Supplement (NCS-A). *Journal of the American Academy of Child & Adolescent Psychiatry*, 49(10), 980–989. https://doi.org/10.1016/j.jaac.2010.05.017
-
-- Merín, L., et al. (2024). Screen time and sleep in preschool children and associated behavioral outcomes: A systematic review. *European Child & Adolescent Psychiatry*, 33(12), 4097–4114. https://doi.org/10.1007/s00787-024-02430-w
+- Merikangas, K. R., He, J. p., Burstein, M., Swanson, S. A., Avenevoli, S., Cui, L., Benjet, C., Georgiades, K., & Swendsen, J. (2010). Lifetime prevalence of mental disorders in U.S. adolescents: Results from the National Comorbidity Survey Replication–Adolescent Supplement (NCS-A). *Journal of the American Academy of Child & Adolescent Psychiatry*, 49(10), 980–989. https://doi.org/10.1016/j.jaac.2010.05.017
 
 - Merín, L., Toledano-González, A., Fernández-Aguilar, L., Nieto, M., del Olmo, N., & Latorre, J. M. (2024). Evaluation of the association between excessive screen use, sleep patterns and behavioral and cognitive aspects in preschool population: A systematic review. *European Child & Adolescent Psychiatry*, 33(12), 4097–4114. https://doi.org/10.1007/s00787-024-02430-w
+
+- Merín, L., Toledano-González, A., Fernández-Aguilar, L., Nieto, M., del Olmo, N., & Latorre, J. M. (2024). Screen time and sleep in preschool children and associated behavioral outcomes: A systematic review. *European Child & Adolescent Psychiatry*, 33(12), 4097–4114. https://doi.org/10.1007/s00787-024-02430-w
 
 - Moffitt, T. E. (1993). Adolescence-limited and life-course-persistent antisocial behavior: A developmental taxonomy. *Psychological Review*, 100(4), 674–701. https://doi.org/10.1037/0033-295x.100.4.674
 
@@ -316,13 +318,13 @@
 
 - Mueller, C. M., & Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. *Journal of Personality and Social Psychology*, 75(1), 33–52. https://doi.org/10.1037/0022-3514.75.1.33
 
-- Munzer, T., et al. (2026). Digital ecosystems, children, and adolescents: Policy statement. *Pediatrics*, 157(2), e2025075320. https://doi.org/10.1542/peds.2025-075320
+- Munzer, T., Parga-Belinkie, J., Milkovich, L. M., Tomopoulos, S., Ajumobi, T., Cross, C., Gerwin, R., Madigan, S., Psych, R., Council on Communications and Media, Radesky, J., Evans, Y., Cahan, E., Milkovich, E., Bracho-Sanchez, E., Parga-Belinkie, J., Munzer, T., Espinoza, J., Husain, A., Patel, A., & Shapiro, I. (2026). Digital ecosystems, children, and adolescents: Policy statement. *Pediatrics*, 157(2), e2025075320. https://doi.org/10.1542/peds.2025-075320
 
 - Muris, P., Merckelbach, H., Mayer, B., & Prins, E. (2000). How serious are common childhood fears? *Behaviour Research and Therapy*, 38(3), 217–228. https://doi.org/10.1016/s0005-7967(98)00204-6
 
 - Mussa, M. A. (2020). *Child Punishment between Incentive and Aggression From the Viewpoint of Mothers and Teachers*. *International Journal of Psychosocial Rehabilitation*, 24(4). https://psychosocial.com/index.php/ijpr/article/view/6121
 
-- Nagaoka, D., Tomoshige, N., Ando, S., et al. (2022). Being praised for prosocial behaviors longitudinally reduces depressive symptoms in early adolescents: a population-based cohort study. *Frontiers in Psychiatry*, 13, 865907. https://doi.org/10.3389/fpsyt.2022.865907
+- Nagaoka, D., Tomoshige, N., Ando, S., Morita, M., Kiyono, T., Kanata, S., Fujikawa, S., Endo, K., Yamasaki, S., Fukuda, M., Nishida, A., Hiraiwa-Hasegawa, M., & Kasai, K. (2022). Being praised for prosocial behaviors longitudinally reduces depressive symptoms in early adolescents: a population-based cohort study. *Frontiers in Psychiatry*, 13, 865907. https://doi.org/10.3389/fpsyt.2022.865907
 
 - Najim, E. S., & Mohammed, Q. Q. (2025). Behavioral problems in primary school children: Divorced vs intact families. *International Journal of Body, Mind and Culture*, 12(6), 117–143. https://doi.org/10.61838/ijbmc.v12i6.960
 
@@ -332,7 +334,7 @@
 
 - Othman, S. (2025). Prevalence of bullying and associated factors among primary school pupils in Erbil. *Zanco Journal of Medical Sciences*, 29(2), 296–308. https://doi.org/10.15218/zjms.2025.031
 
-- Paruthi, S., et al. (2016). Consensus statement of the American Academy of Sleep Medicine on the recommended amount of sleep for healthy children: Methodology and discussion. *Journal of Clinical Sleep Medicine*, 12(11), 1549–1561. https://doi.org/10.5664/jcsm.6288
+- Paruthi, S., Brooks, L. J., D'Ambrosio, C., Hall, W. A., Kotagal, S., Lloyd, R. M., Malow, B. A., Maski, K., Nichols, C., Quan, S. F., Rosen, C. L., Troester, M. M., & Wise, M. S. (2016). Consensus statement of the American Academy of Sleep Medicine on the recommended amount of sleep for healthy children: Methodology and discussion. *Journal of Clinical Sleep Medicine*, 12(11), 1549–1561. https://doi.org/10.5664/jcsm.6288
 
 - Piaget, J., & Inhelder, B. (1969). *The Psychology of the Child* (H.
 
@@ -344,11 +346,9 @@
 
 - Polanczyk, G. V., Salum, G. A., Sugaya, L. S., Caye, A., & Rohde, L. A. (2015). Annual research review: A meta-analysis of the worldwide prevalence of mental disorders in children and adolescents. *Journal of Child Psychology and Psychiatry*, 56(3), 345–365. https://doi.org/10.1111/jcpp.12381
 
-- Polanczyk, G. V., Willcutt, E. G., Salum, G. A., Kieling, C., et al. (2014). ADHD prevalence estimates across three decades: An updated systematic review and meta-regression analysis. *International Journal of Epidemiology*, 43(2), 434–442. https://doi.org/10.1093/ije/dyt261
+- Polanczyk, G. V., Willcutt, E. G., Salum, G. A., Kieling, C., & Rohde, L. A. (2014). ADHD prevalence estimates across three decades: An updated systematic review and meta-regression analysis. *International Journal of Epidemiology*, 43(2), 434–442. https://doi.org/10.1093/ije/dyt261
 
 - Potegal, M., & Davidson, R. J. (2003). Temper tantrums in young children: 1. Behavioral composition. *Journal of Developmental & Behavioral Pediatrics*, 24(3), 140–147. https://doi.org/10.1097/00004703-200306000-00002
-
-- Radesky, J., et al.; Council on Communications and Media. (2016). Media and young minds. *Pediatrics*, 138(5), e20162591. https://doi.org/10.1542/peds.2016-2591
 
 - Riley, M., Ahmed, S., & Locke, A. (2016). Common questions about oppositional defiant disorder. *American Family Physician*, 93(7), 586–591.
 
@@ -358,7 +358,7 @@
 
 - Sasaki, Y., Yagihashi, T., Kasahara, M., Usami, M., Kono, T., & Okada, T. (2020). Clinical implications of a history of stealing on psychiatric disorders in children and adolescents. *PLoS ONE*, 15(8), e0237906. https://doi.org/10.1371/journal.pone.0237906
 
-- Sege, R. D., Siegel, B. S., et al. (2018). Effective discipline to raise healthy children. *Pediatrics*, 142(6), e20183112. https://doi.org/10.1542/peds.2018-3112
+- Sege, R. D., Siegel, B. S., COUNCIL ON CHILD ABUSE AND NEGLECT, COMMITTEE ON PSYCHOSOCIAL ASPECTS OF CHILD AND FAMILY HEALTH, Flaherty, E. G., Gavril, A. R., Idzerda, S. M., Laskey, A., Legano, L. A., Leventhal, J. M., Lukefahr, J. L., Yogman, M. W., Baum, R., Gambon, T. B., Lavin, A., Mattson, G., Montiel-Esparza, R., & Wissow, L. S. (2018). Effective discipline to raise healthy children. *Pediatrics*, 142(6), e20183112. https://doi.org/10.1542/peds.2018-3112
 
 - Seleem, M. A., & Amer, R. A. (2020). Parenting discipline styles and child psychopathology in a clinical sample of Egyptian children in the Nile Delta region. *Middle East Current Psychiatry*, 27, Article 56. https://doi.org/10.1186/s43045-020-00063-8
 
@@ -406,11 +406,11 @@
 
 - Thomas, A., Chess, S., & Birch, H. G. (1968). *Temperament and Behavior Disorders in Children*.
 
-- Tremblay, R. E., Nagin, D. S., Séguin, J. R., Zoccolillo, M., et al. (2004). Physical aggression during early childhood: Trajectories and predictors. *Pediatrics*, 114(1), e43–e50. https://doi.org/10.1542/peds.114.1.e43
+- Tremblay, R. E., Nagin, D. S., Séguin, J. R., Zoccolillo, M., Zelazo, P. D., Boivin, M., Pérusse, D., & Japel, C. (2004). Physical aggression during early childhood: Trajectories and predictors. *Pediatrics*, 114(1), e43–e50. https://doi.org/10.1542/peds.114.1.e43
 
 - Tucker, C. J., Finkelhor, D., Shattuck, A. M., & Turner, H. (2013). Prevalence and correlates of sibling victimization types. *Child Abuse & Neglect*, 37(4), 213–223. https://doi.org/10.1016/j.chiabu.2013.01.006
 
-- Wakschlag, L. S., Choi, S. W., Carter, A. S., et al. (2012). Defining the developmental parameters of temper loss in early childhood: Implications for developmental psychopathology. *Journal of Child Psychology and Psychiatry*, 53(11), 1099–1108. https://doi.org/10.1111/j.1469-7610.2012.02595.x
+- Wakschlag, L. S., Choi, S. W., Carter, A. S., Hullsiek, H., Burns, J., McCarthy, K., Leibenluft, E., & Briggs‐Gowan, M. J. (2012). Defining the developmental parameters of temper loss in early childhood: Implications for developmental psychopathology. *Journal of Child Psychology and Psychiatry*, 53(11), 1099–1108. https://doi.org/10.1111/j.1469-7610.2012.02595.x
 
 - Wakschlag, L. S., Tolan, P. H., & Leventhal, B. L. (2010). Research review: 'Ain't misbehavin': Towards a developmentally-specified nosology for preschool disruptive behavior. *Journal of Child Psychology and Psychiatry*, 51(1), 3–22. https://doi.org/10.1111/j.1469-7610.2009.02184.x
 
@@ -420,7 +420,7 @@
 
 - Wittmann, J., Ibrahim, H., Neuner, F., & Catani, C. (2025). Fleeing the war: A socio-ecological perspective on the mental health of internally displaced and refugee children and adolescents living in the Kurdistan region of Iraq. *PLOS Mental Health*, 2(1), e0000170. https://doi.org/10.1371/journal.pmen.0000170
 
-- Wolraich, M. L., et al. (2019). Clinical practice guideline for the diagnosis, evaluation, and treatment of attention-deficit/hyperactivity disorder in children and adolescents. *Pediatrics*, 144(4), e20192528. https://doi.org/10.1542/peds.2019-2528
+- Wolraich, M. L., Hagan, J. F., Allan, C., Chan, E., Davison, D., Earls, M., Evans, S. W., Flinn, S. K., Froehlich, T., Frost, J., Holbrook, J. R., Lehmann, C. U., Lessin, H. R., Okechukwu, K., Pierce, K. L., Winner, J. D., Zurhellen, W., & SUBCOMMITTEE ON CHILDREN AND ADOLESCENTS WITH ATTENTION-DEFICIT/HYPERACTIVE DISORDER (2019). Clinical practice guideline for the diagnosis, evaluation, and treatment of attention-deficit/hyperactivity disorder in children and adolescents. *Pediatrics*, 144(4), e20192528. https://doi.org/10.1542/peds.2019-2528
 
 - Xing, S., Gao, X., Jiang, Y., Archer, M., & Liu, X. (2018). Effects of ability and effort praise on children's failure attribution, self-handicapping, and performance. *Frontiers in Psychology*, 9, 1883. https://doi.org/10.3389/fpsyg.2018.01883
 
@@ -430,7 +430,7 @@
 
 - Yoshizawa, M., Rafeedie, J., Tang, J. J., Lei, B. T., Durazo-Arvizu, R., Azucar, D., Hudson, S., Rao, S., Imagawa, K. K., & Deavenport-Saman, A. (2026). Screen time, child depression, and anxiety during the COVID-19 pandemic: Systematic review and meta-analysis. *JMIR Pediatrics and Parenting*, 9, e83228. https://doi.org/10.2196/83228
 
-- Yu, L., Tay, C., Broekman, B. F. P., Cai, S., et al. (2026). Authoritarian parenting at 4.5 years predicts children's cheating at 6 years. *Child Development*, 97(2), 570–584. https://doi.org/10.1093/chidev/aacaf049
+- Yu, L., Tay, C., Broekman, B. F. P., Cai, S., Law, E., Yap, F., Cheon, B. K., Rifkin-Graboi, A., Setoh, P., Tiemeier, H., Chong, Y. S., & Ding, X. P. (2026). Authoritarian parenting at 4.5 years predicts children's cheating at 6 years. *Child Development*, 97(2), 570–584. https://doi.org/10.1093/chidev/aacaf049
 
 - Zubler, J. M., Wiggins, L. D., Macias, M. M., Whitaker, T. M., Shaw, J. S., Squires, J. K., Pajek, J. A., Wolf, R. B., Slaughter, K. S., Broughton, A. S., Gerndt, K. L., Mlodoch, B. J., & Lipkin, P. H. (2022). Evidence-informed milestones for developmental surveillance tools. *Pediatrics*, 149(3), e2021052138. https://doi.org/10.1542/peds.2021-052138
 

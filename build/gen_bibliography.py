@@ -144,6 +144,37 @@ for k in mixed: latin.pop(k)
 
 latin = {k: v for k, v in latin.items() if 'Al-Baldawi, Akram, & Abdulmajeed' not in v}
 inst = {k: v for k, v in inst.items() if '*Violence against children* (fact sheet' not in v}
+import json, os, urllib.request
+CACHE = 'sources/research/crossref-authors-cache.json'
+cache = json.load(open(CACHE, encoding='utf8')) if os.path.exists(CACHE) else {}
+def full_authors(doi):
+    if doi in cache: return cache[doi]
+    try:
+        req = urllib.request.Request('https://api.crossref.org/works/' + doi, headers={'User-Agent': 'book-bibliography/1.0'})
+        au = json.load(urllib.request.urlopen(req, timeout=25))['message'].get('author', [])
+        names = []
+        for a in au:
+            fam = a.get('family') or a.get('name') or ''
+            giv = ' '.join(x[0] + '.' for x in re.split(r'[\s\-]+', a.get('given', '').strip()) if x and x[0].isalpha()) if a.get('given') else ''
+            names.append(f'{fam}, {giv}'.rstrip(', ') if giv else fam)
+        res = None
+        if names:
+            res = ', '.join(names[:-1]) + (', & ' if len(names) > 2 else ' & ') + names[-1] if len(names) > 1 else names[0]
+        cache[doi] = res
+        return res
+    except Exception:
+        return None
+def fix_et_al(e):
+    if 'et al.' not in e[:300]: return e
+    m = re.search(r'https://doi\.org/(\S+)', e)
+    y = re.search(r'\((\d{4}[a-z]?)\)', e)
+    if not (m and y): return e
+    names = full_authors(m.group(1))
+    if not names: return e
+    return names + ' ' + e[y.start():]
+latin = {k: fix_et_al(v) for k, v in latin.items()}
+os.makedirs('sources/research', exist_ok=True)
+json.dump(cache, open(CACHE, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 # الاستفتاء (وثيقة مؤسسية عربية)
 SISTANI = 'مكتب سماحة السيد علي السيستاني، *الاستفتاءات*، قسم «الضرب»، الاستفتاء رقم 22156. https://www.sistani.org/arabic/qa/22156/'
 
