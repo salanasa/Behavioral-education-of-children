@@ -327,6 +327,29 @@ def make_rtl(path):
     fix_footnotes(path)
 
 
+def add_cover(path):
+    """Full-bleed cover page (own 6x9in section, zero margins) before everything else."""
+    from docx import Document
+    from docx.shared import Inches
+    from docx.oxml import parse_xml
+    doc = Document(str(path))
+    body = doc.element.body
+    first = body[0]
+    par = doc.add_paragraph()           # appended at end, then moved to the start
+    body.remove(par._p)
+    body.insert(0, par._p)
+    par.paragraph_format.space_before = 0
+    par.paragraph_format.space_after = 0
+    par.add_run().add_picture(str(ROOT / "assets" / "cover.png"), width=Inches(6), height=Inches(9))
+    sect = parse_xml(
+        f'<w:sectPr xmlns:w="{W_NS}"><w:type w:val="nextPage"/>'
+        '<w:pgSz w:w="8640" w:h="12960"/>'
+        '<w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>'
+        '</w:sectPr>')
+    par._p.get_or_add_pPr().append(sect)
+    doc.save(str(path))
+
+
 def build(name):
     spec = TARGETS[name]
     if name == "book":
@@ -335,6 +358,9 @@ def build(name):
     dest = OUT / spec["out"]
     run_pandoc(spec["files"], spec["title"], dest, book=(name == "book"))
     make_rtl(dest)
+    if name == "book":
+        add_cover(dest)
+        subprocess.run([sys.executable, str(ROOT / "build" / "fill_toc.py"), str(dest)], check=True)
     print(f"built {dest.relative_to(ROOT)}")
 
 
