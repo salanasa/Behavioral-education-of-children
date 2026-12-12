@@ -15,6 +15,7 @@ def pdf_outline(docx):
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(out), str(docx)],
                    check=True, capture_output=True, timeout=400)
     r = pypdf.PdfReader(str(out / (docx.stem + ".pdf")))
+    last_text = max(i + 1 for i, pg in enumerate(r.pages) if len((pg.extract_text() or "").strip()) > 3)
     items = []
 
     def walk(o):
@@ -22,7 +23,7 @@ def pdf_outline(docx):
             if isinstance(x, list):
                 walk(x)
             else:
-                items.append((x.title.strip(), r.get_destination_page_number(x) + 1))
+                items.append((x.title.strip(), min(r.get_destination_page_number(x) + 1, last_text)))
     walk(r.outline)
     return items
 

@@ -347,6 +347,25 @@ def add_cover(path):
         '<w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/>'
         '</w:sectPr>')
     par._p.get_or_add_pPr().append(sect)
+    # page numbers: centred PAGE field in the footer of the main section (no number on the cover)
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    footer = doc.sections[-1].footer
+    footer.is_linked_to_previous = False
+    fp = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for typ, txt in (("begin", None), (None, " PAGE "), ("end", None)):
+        r = fp.add_run()
+        r.font.name = "Arial"
+        r.font.size = Pt(10)
+        if typ:
+            fc = OxmlElement("w:fldChar")
+            fc.set(qn("w:fldCharType"), typ)
+            r._r.append(fc)
+        else:
+            it = OxmlElement("w:instrText")
+            it.set(qn("xml:space"), "preserve")
+            it.text = txt
+            r._r.append(it)
     doc.save(str(path))
 
 
